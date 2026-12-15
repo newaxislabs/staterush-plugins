@@ -8,9 +8,35 @@ In loop mode, the dispatcher has a no engine call watchdog. Its limit in seconds
 is `max(safety poll seconds + 2 × dispatch interval seconds, 3 × dispatch interval seconds)`.
 With the default 60 second safety poll and 10 second dispatch interval, the
 limit is 80 seconds. An engine call attempt or completion resets the limit;
-ordinary idle safety polls keep the dispatcher alive. If the limit expires, the
+ordinary idle reachability checks keep the dispatcher alive without performing
+work discovery. If the limit expires, the
 dispatcher logs the elapsed duration, writes a durable handover for live workers,
 and exits nonzero so a service supervisor can start a replacement.
+
+Background work discovery uses a shared exponential policy: a 5 second base,
+multiplier 2, nominal cap 600 seconds, and ±20% jitter after capping (480–720
+seconds at the default cap). The first empty pass waits 10 seconds; further
+empty passes double to the cap. New work or a local wake resets the next wait
+to the base. Configure `STATERUSH_DISCOVERY_BASE_MS`,
+`STATERUSH_DISCOVERY_MULTIPLIER`, `STATERUSH_DISCOVERY_CAP_MS` and
+`STATERUSH_DISCOVERY_JITTER` (fraction, 0–1). The cap must be at least the base;
+all durations must be positive and the multiplier at least 1. Programmatic
+consumers can inject the same `discovery` options and a `random` function.
+Transport failures retain their separate retry policy.
+
+Dispatcher admission, machine-service pair admission, script work scans and
+watcher checks (including MCP session watches) use this policy. Worker leases, supervisor liveness, telemetry,
+foreground presence and watchdogs keep their own maintenance deadlines. The
+watcher's `--interval` bounds maintenance and error retry cadence. Foreground
+`staterush-wait --poll` and `--timeout` retain their bounded user-wait semantics.
+Spy's machine refresh is local configuration work; relay demand and visit input
+use subscriptions with separate reconnect/watchdog deadlines.
+
+Successful CLI and MCP board mutations, command/worker completion and lane
+startup wake local tools. `staterush-board wake BOARD` explicitly wakes them
+without contacting the engine. Wakes live under the configured state directory,
+isolated by engine URL, workspace and board. Tools on different hosts continue
+to discover work through subscriptions or their next scheduled engine read.
 
 `STATERUSH_DISPATCH_VERDICTLESS_LIMIT` (default 3) caps verdict-less respawns.
 A worker that exits still holding its claim, without finishing the card or

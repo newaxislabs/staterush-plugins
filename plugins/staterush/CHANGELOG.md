@@ -1,8 +1,8 @@
 # Changelog
 
-## v0.3.50 (2026-11-13)
+## v0.3.51 (2026-12-16)
 
-set-highlight: allow a border-only highlight with no fill colour; Record claim loss first detected during handover adoption; Reject dispatcher-owned harness environment declarations; Recover exact-card dirty roots after quiescent claim loss; Preserve explicit provider holds when collecting stopped workers; Preserve Claude worker resource sessions and validate exact bindings; Align merged relay capacity documentation check with canonical settings; Use canonical settings in newly merged relay guidance; Align remaining public wording assertions with StateRush settings; Teach canonical StateRush settings in public guidance and setup
+Apply adaptive admission to machine services and preserve explicit ticks; Back off idle discovery and wake local board consumers on activity
 
 ## v0.3.30 (2026-10-22)
 
