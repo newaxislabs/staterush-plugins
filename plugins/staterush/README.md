@@ -1035,3 +1035,15 @@ or host failure. An unsupervised watch that an operator must remember to keep
 running cannot report events or absence while it is down.
 
 Settings and path compatibility: [compatibility reference](docs/COMPATIBILITY.md).
+
+Work-discovery polling automatically uses the configured engine origin's
+`/_edge/clock/{changeKey}` when the authenticated board advertises a valid
+`changeKey`. Set `STATERUSH_EDGE_CLOCK=false` to disable it. An absent schema
+field, null, or invalid key keeps the existing engine discovery backoff.
+Conditional GETs send `If-None-Match` without engine credentials; unchanged
+responses skip work reads and count as healthy dispatcher watchdog passes.
+Changed revisions reset discovery cadence, while unavailable clocks fall back
+at the existing backed-off cadence. Unknown keys are refetched through the
+engine. Interests in notes, fields, and other changes outside the clock's wake
+set, including field-selecting staffing rules, retain engine safety polling. Lease and supervisor renewals and telemetry
+keep their existing schedules.

@@ -1,8 +1,8 @@
 # Changelog
 
-## v0.3.51 (2026-12-16)
+## v0.3.52 (2026-12-16)
 
-Apply adaptive admission to machine services and preserve explicit ticks; Back off idle discovery and wake local board consumers on activity
+feat: gate work discovery with optional edge clocks
 
 ## v0.3.30 (2026-10-22)
 
