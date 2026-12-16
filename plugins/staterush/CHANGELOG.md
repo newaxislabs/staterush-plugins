@@ -1,8 +1,8 @@
 # Changelog
 
-## v0.3.52 (2026-12-16)
+## v0.3.53 (2026-12-16)
 
-feat: gate work discovery with optional edge clocks
+Preserve idle discovery backoff across shared edge key refreshes; fix: accept matching weak edge clock validators
 
 ## v0.3.30 (2026-10-22)
 
