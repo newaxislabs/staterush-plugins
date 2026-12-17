@@ -1,8 +1,8 @@
 # Changelog
 
-## v0.3.53 (2026-12-16)
+## v0.3.54 (2026-12-18)
 
-Preserve idle discovery backoff across shared edge key refreshes; fix: accept matching weak edge clock validators
+ops: revert inferring a lane's version from its manifest when the start record doesn't match; fix: leave quiet decision discovery progress unchanged; feat: persist discovery-driven human decision reminders; ops: the relay lane is this workspace's relay only; ops: keepalive resolves the relay state directory the way relay-start does; ops: a failed relay upgrade stops its candidate, and an up-to-date relay isn't re-upgraded; ops: watch-keepalive honours STATERUSH_WATCH_BIN to pin a watcher's client version; Publish relay standby readiness atomically; Wait for actual child PID removal in cleanup tests; Isolate browser login fixture callback sockets on ephemeral ports; Isolate mutation test runtime state in temporary directories
 
 ## v0.3.30 (2026-10-22)
 
