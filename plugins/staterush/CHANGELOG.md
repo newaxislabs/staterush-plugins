@@ -1,8 +1,8 @@
 # Changelog
 
-## v0.3.55 (2026-12-18)
+## v0.3.56 (2026-12-18)
 
-fix: conform attribution values to coordinator header contract; Verify identity boundaries and retain named inbox contract assertions; Attribute client requests to binary, build and machine and name GraphQL operations; ops: commit the coordinator watcher's live registration (11-12) and human-decision interests (12-18); docs: clarify selective change-clock invalidation and revision cursors
+Clarify uncoded validation fallback wording; Remember successful optional staffing field fallbacks across discovery and MCP; Limit discovery failure scheduling hints to dispatcher loop reads; Back off dispatcher discovery response failures without delaying maintenance
 
 ## v0.3.30 (2026-10-22)
 

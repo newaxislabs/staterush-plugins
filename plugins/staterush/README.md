@@ -22,7 +22,23 @@ to the base. Configure `STATERUSH_DISCOVERY_BASE_MS`,
 `STATERUSH_DISCOVERY_JITTER` (fraction, 0–1). The cap must be at least the base;
 all durations must be positive and the multiplier at least 1. Programmatic
 consumers can inject the same `discovery` options and a `random` function.
-Transport failures retain their separate retry policy.
+In dispatcher loop mode, GraphQL discovery errors (including partial data) and
+HTTP 4xx responses other than authorization/rate limits use this same doubling
+policy through its cap. Failed reads admit no work. Maintenance and unchanged
+edge clocks do not retry discovery before its deadline; a changed edge revision
+or local wake can still prompt a read. Each advancing failure step logs the
+Discovery operation, failing field path, code (or none), and next wait; repeated
+attempts at the cap stay quiet. The first successful read restores the base wait.
+Authorization, rate limits and transport failures retain their existing handling.
+
+Successful staffing-field compatibility fallbacks are remembered by the
+authenticated board client for its lifetime, including MCP staffing operations.
+An engine lacking optional `noteMode` or `envAllowlist` is probed only on the
+first read; later reads select the supported shape directly. Missing-field
+validation codes identify unsupported fields when available, with a message
+fallback for uncoded validation responses. A fallback resolved by a successful response does
+not count as failed discovery. Authorization loss, reconnect recovery, or a
+change-key refetch clears this capability cache.
 
 Dispatcher admission, machine-service pair admission, script work scans and
 watcher checks (including MCP session watches) use this policy. Worker leases, supervisor liveness, telemetry,
