@@ -1042,8 +1042,48 @@ Work-discovery polling automatically uses the configured engine origin's
 field, null, or invalid key keeps the existing engine discovery backoff.
 Conditional GETs send `If-None-Match` without engine credentials; unchanged
 responses skip work reads and count as healthy dispatcher watchdog passes.
-Changed revisions reset discovery cadence, while unavailable clocks fall back
-at the existing backed-off cadence. Unknown keys are refetched through the
-engine. Interests in notes, fields, and other changes outside the clock's wake
+Change detection compares exact revision values alone; changed revisions reset
+discovery cadence, while unavailable clocks fall back at the existing backed-off
+cadence. Authorization loss invalidates cached capabilities; routine card
+refusals and unrelated failures retain them. Edge 404s invalidate only the affected
+board's key for refetch through the engine. Key rotation and refetch do not alone
+reset the consumer's revision cursor; see the [change-clock contract](docs/BOARD-CLIENT-CONTRACT.md#optional-board-change-clock). Interests in notes, fields, and other changes outside the clock's wake
 set, including field-selecting staffing rules, retain engine safety polling. Lease and supervisor renewals and telemetry
 keep their existing schedules.
+
+### Request attribution
+
+Board GraphQL HTTP requests and subscription connections send
+`User-Agent: staterush-<tool>/<package-version> (<os-platform>; node <node-version>)`
+and `x-staterush-client: tool=<tool>; version=<package-version>; machine=<label>`.
+The tool is the running binary suffix, such as `dispatch`, `run-scripts`, `watch`,
+`mcp` or `relay`; `dispatch` is distinct from the historical `dispatcher` presence
+event alias. Supervised machine-runtime requests identify `machine-runtime`.
+The package version comes from the package-identity boundary (package.json, or the
+plugin manifest in a bundled distribution), platform from `os.platform()`, and
+Node version from `process.versions.node`.
+
+The machine label is `STATERUSH_SUPERVISOR_HOST`, with the existing environment
+alias precedence, or the short hostname before its first dot. This explicitly
+discloses that label in board request headers, separately from authenticated
+helper presence. Each `x-staterush-client` value must match
+`[A-Za-z0-9._-]{1,64}`: one to 64 ASCII letters, digits, dots, underscores or
+hyphens, including punctuation at the start. Invalid values are omitted from
+that header without preventing the request; an invalid configured machine label
+does not fall back to another host label. Credentials are never decoded to obtain a label. No usernames,
+paths, IP addresses or other host facts are added. Ordinary telemetry payload
+redaction remains in effect.
+
+Package-owned GraphQL documents are named and their payloads include the matching
+`operationName`, including subscriptions and completion retries. The edge-clock
+GET is excluded from these attribution headers. Package-generated OTLP requests
+use the same User-Agent format; forwarding always identifies `relay` regardless
+of inbound headers and retains the existing credential routing.
+
+Direct library callers can supply `createBoard({ endpoint, tool: "my-tool", ... })`
+or `boardFromConfig(config, { tool: "my-tool" })` to identify their own application
+without impersonating a CLI. Outside a recognized executable, the default tool is
+`library`. The same safe-label syntax applies to tool names; an invalid tool is
+omitted from `x-staterush-client` and uses `library` in User-Agent. A direct `createBoard`
+caller may supply `machine`, otherwise its supplied environment resolves the
+machine setting; `boardFromConfig` uses only the resolved configuration for it.

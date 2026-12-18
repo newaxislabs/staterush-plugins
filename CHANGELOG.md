@@ -78,3 +78,8 @@
 
 **Full Changelog**: https://github.com/newaxislabs/staterush-client/compare/v0.3.53...v0.3.54
 
+
+## v0.3.55
+
+**Full Changelog**: https://github.com/newaxislabs/staterush-client/compare/v0.3.54...v0.3.55
+
