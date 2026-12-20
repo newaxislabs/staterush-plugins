@@ -1,8 +1,8 @@
 # Changelog
 
-## v0.3.60 (2026-12-21)
+## v0.3.61 (2026-12-21)
 
-Advance fake engine retry time in absence evidence test; Register capability interval and preserve bounded reconnect checks; Refresh negative engine capabilities after expiry and recovery; fix: back off refused machine supervisor attempts independently
+Preserve configured supervisor identity using supported launcher settings; Retire only verified stopped predecessor supervisors during machine cutover
 
 ## v0.3.30 (2026-10-22)
 
