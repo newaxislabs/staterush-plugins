@@ -1,8 +1,8 @@
 # Changelog
 
-## v0.3.56 (2026-12-18)
+## v0.3.57 (2026-12-21)
 
-Clarify uncoded validation fallback wording; Remember successful optional staffing field fallbacks across discovery and MCP; Limit discovery failure scheduling hints to dispatcher loop reads; Back off dispatcher discovery response failures without delaying maintenance
+Add opt-in live edge wake lifecycle with finite fallback; Keep the refusal after replacement dispatcher admission; Make cron rollback readiness fixture fail deterministically; Control selected-relay regression deadline through sender seam
 
 ## v0.3.30 (2026-10-22)
 
