@@ -57,9 +57,9 @@ attempts at the cap stay quiet. The first successful read restores the base wait
 Authorization, rate limits and transport failures retain their existing handling.
 
 Successful staffing-field compatibility fallbacks are remembered by the
-authenticated board client for its lifetime, including MCP staffing operations.
+authenticated board client until the negative capability recheck deadline, including MCP staffing operations.
 An engine lacking optional `noteMode` or `envAllowlist` is probed only on the
-first read; later reads select the supported shape directly. Missing-field
+first read; reads before expiry select the supported shape directly. Missing-field
 validation codes identify unsupported fields when available, with a message
 fallback for uncoded validation responses. A fallback resolved by a successful response does
 not count as failed discovery. Authorization loss, reconnect recovery, or a
@@ -1128,3 +1128,21 @@ without impersonating a CLI. Outside a recognized executable, the default tool i
 omitted from `x-staterush-client` and uses `library` in User-Agent. A direct `createBoard`
 caller may supply `machine`, otherwise its supplied environment resolves the
 machine setting; `boardFromConfig` uses only the resolved configuration for it.
+
+Negative optional-engine capability knowledge is scoped to the authenticated client
+(and board for change keys), never persisted. The default recheck interval is
+1800000 ms (30 minutes). `STATERUSH_CAPABILITY_RECHECK_MS` configures the interval;
+legacy aliases follow the [compatibility reference](docs/COMPATIBILITY.md). The programmatic `capabilityRecheckMs` option takes precedence and
+must be positive and finite, as must the environment value. Positive capability
+knowledge and unrelated data caches do not expire.
+
+Dormant consumers refresh on next use or next normal supervisor renewal; active
+idle legacy inbox, transcript and input consumers wake at expiry. Concurrent
+probes of the same scope share one authenticated bounded read. Continued absence
+starts another full interval. Successful transport recovery permits one early
+probe per recovery episode; failed probes retain their error taxonomy, backoff
+and rate-limit pacing, and do not establish absence. A successful probe adopts
+the supported path and closes the corresponding legacy stream while retaining
+delivery IDs, durable acknowledgements, exact transcript cursors and pending
+input outcomes. Explicit transcript mode choices remain authoritative. Client
+release checks remain startup-only and acquire no periodic enforcement.

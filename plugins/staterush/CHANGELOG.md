@@ -1,8 +1,8 @@
 # Changelog
 
-## v0.3.59 (2026-12-21)
+## v0.3.60 (2026-12-21)
 
-Wait for complete runtime proof in cron upgrade regression; Require complete spawned-child identity for abort readiness; Wait for the complete spawned PID in abort readiness; Declare legacy discovery capabilities in viewer integration fixtures; Resolve dispatcher ownership workspace from effective configuration; Keep legacy spy readiness wording for stream fallbacks; Use finite backed-off transcript and visit input discovery when supported; fix: retain machine cutover and exclude competing dispatchers
+Advance fake engine retry time in absence evidence test; Register capability interval and preserve bounded reconnect checks; Refresh negative engine capabilities after expiry and recovery; fix: back off refused machine supervisor attempts independently
 
 ## v0.3.30 (2026-10-22)
 
