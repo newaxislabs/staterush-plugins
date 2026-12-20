@@ -1,8 +1,8 @@
 # Changelog
 
-## v0.3.57 (2026-12-21)
+## v0.3.58 (2026-12-21)
 
-Add opt-in live edge wake lifecycle with finite fallback; Keep the refusal after replacement dispatcher admission; Make cron rollback readiness fixture fail deterministically; Control selected-relay regression deadline through sender seam
+Validate optional finite inbox queries against pinned page contract; Separate admission latency from provider stream exceptions; Model absent finite inbox capability in legacy person auth fixture; Deliver watcher inboxes through finite replay with legacy fallback; Discover admission through live edge wakes and finite reads
 
 ## v0.3.30 (2026-10-22)
 

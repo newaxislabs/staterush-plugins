@@ -13,6 +13,31 @@ work discovery. If the limit expires, the
 dispatcher logs the elapsed duration, writes a durable handover for live workers,
 and exits nonzero so a service supervisor can start a replacement.
 
+Dispatcher loop admission and `staterush-run-scripts` use the shared live
+edge observer and finite authoritative snapshots; they never open background
+engine event subscriptions, at startup, while commands run, or during recovery.
+A healthy unchanged covered clock causes no ordinary admission read.
+Field-selecting staffing keeps finite safety reads at the configured doubling
+cadence; disabled, missing or failed edge service uses the same finite fallback.
+Local wakes and observed revision changes request discovery immediately, subject
+to admission limits and existing transport recovery. Notifications arriving
+during a read remain pending for a fresh snapshot. Restart and live reconnect
+reconcile current eligibility even when the revision is unchanged. Snapshots
+select current work without consuming event history; edge revisions never replace
+event cursors in APIs that replay events.
+
+Live frames have no periodic sampling wait. When live transport is unavailable,
+conditional GET sampling uses the configured discovery doubling cadence (by
+default 5 seconds base, 600 seconds nominal cap, ±20% jitter).
+Sampling delay is separate from authoritative engine read latency: after a
+revision is detected there is no additional idle backoff. Dispatcher maintenance
+may sample sooner on its dispatch interval; neither maintenance nor unchanged
+samples reset the finite engine safety/fallback deadline.
+
+Lease and supervisor renewals, watchdog reachability and telemetry keep separate
+schedules. Explicit bounded MCP CardTranscript calls, foreground `wait`, bounded
+cloud VisitInputs streams, and local browser/provider streams remain supported.
+
 Background work discovery uses a shared exponential policy: a 5 second base,
 multiplier 2, nominal cap 600 seconds, and ±20% jitter after capping (480–720
 seconds at the default cap). The first empty pass waits 10 seconds; further
