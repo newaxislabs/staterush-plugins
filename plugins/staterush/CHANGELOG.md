@@ -1,8 +1,8 @@
 # Changelog
 
-## v0.3.58 (2026-12-21)
+## v0.3.59 (2026-12-21)
 
-Validate optional finite inbox queries against pinned page contract; Separate admission latency from provider stream exceptions; Model absent finite inbox capability in legacy person auth fixture; Deliver watcher inboxes through finite replay with legacy fallback; Discover admission through live edge wakes and finite reads
+Wait for complete runtime proof in cron upgrade regression; Require complete spawned-child identity for abort readiness; Wait for the complete spawned PID in abort readiness; Declare legacy discovery capabilities in viewer integration fixtures; Resolve dispatcher ownership workspace from effective configuration; Keep legacy spy readiness wording for stream fallbacks; Use finite backed-off transcript and visit input discovery when supported; fix: retain machine cutover and exclude competing dispatchers
 
 ## v0.3.30 (2026-10-22)
 
