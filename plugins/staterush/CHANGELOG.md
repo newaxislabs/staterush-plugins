@@ -1,8 +1,8 @@
 # Changelog
 
-## v0.3.63 (2026-12-21)
+## v0.3.64 (2026-12-21)
 
-Keep refusal reasons in durable evidence and assert safe exchange diagnostics; Emit safe local diagnostics for every refused upstream exchange
+fix: emit reader-valid presence only for supported persistent tools; fix: hand over owned cron relay during station upgrades
 
 ## v0.3.30 (2026-10-22)
 
