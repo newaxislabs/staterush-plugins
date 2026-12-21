@@ -1,8 +1,8 @@
 # Changelog
 
-## v0.3.68 (2026-12-22)
+## v0.3.69 (2026-12-22)
 
-Keep machine pairs responsive while startup reads recover; Retry safe dispatcher startup reads without losing handover state
+Limit relay rollback retirement to the failed candidate; Keep selected cron relay alive during periodic reconciliation
 
 ## v0.3.30 (2026-10-22)
 
