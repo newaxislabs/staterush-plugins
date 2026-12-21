@@ -575,6 +575,20 @@ rollback. To keep a lane on its current release, run
 `staterush-station up <board> --auto-update` re-enables it. `staterush-station
 status <board>` shows the setting, available release, and the last update error.
 
+After a failed release switch, the predecessor is restored and retries wait
+2, 4, 8, 16, 32, then 60 minutes after consecutive failures of that target,
+capped at 60 minutes thereafter. Each deadline is measured from recording the
+failure and persists across station invocations, including cron reconciliation.
+Waiting checks preserve the recorded cause and deadline without repeating the
+failure diagnostic; status shows the cause and next retry time, including any
+rollback failure. A verified successful retry clears the failure state and resets
+the next failure's delay to two minutes. A different target starts fresh at two
+minutes; station configuration identities keep independent retry state.
+Older version/reason-only records receive a two-minute deadline once when first
+encountered, preserving their cause. Acquisition or policy errors and foreground
+takeover deferrals do not count as failed activation attempts. Persistent
+auto-update opt-out continues to prevent automatic upgrades after a deadline.
+
 `staterush-station status <board>` also shows the dispatcher's active lane log
 under `$XDG_STATE_HOME/staterush/lanes` (or `~/.local/state/staterush/lanes`).
 Supervised dispatcher diagnostics reach that log even when cron or another

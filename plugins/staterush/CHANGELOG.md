@@ -1,8 +1,8 @@
 # Changelog
 
-## v0.3.64 (2026-12-21)
+## v0.3.65 (2026-12-21)
 
-fix: emit reader-valid presence only for supported persistent tools; fix: hand over owned cron relay during station upgrades
+Fix merged adoption fixture to use isolated machine HOME; Keep virtual machine fixture writes off the host disk when tmpfs is available; Isolate machine CLI test phase and foreground provider sessions; Require complete validated refusal evidence for pair exclusions; Respect persisted auto-update opt-out for launchd retries; Preserve same-tool cron maintenance with automatic updates disabled; Persist bounded retry deadlines for failed station release switches; Require structured HTTP refusal evidence for pair exclusions; Verify staged station adoption using definitive per-pair outcomes
 
 ## v0.3.30 (2026-10-22)
 
