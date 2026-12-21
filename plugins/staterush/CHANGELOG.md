@@ -1,8 +1,8 @@
 # Changelog
 
-## v0.3.67 (2026-12-21)
+## v0.3.68 (2026-12-22)
 
-Cache presence visit evidence until local receipts change
+Keep machine pairs responsive while startup reads recover; Retry safe dispatcher startup reads without losing handover state
 
 ## v0.3.30 (2026-10-22)
 

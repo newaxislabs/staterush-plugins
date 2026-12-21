@@ -47,6 +47,15 @@ to the base. Configure `STATERUSH_DISCOVERY_BASE_MS`,
 `STATERUSH_DISCOVERY_JITTER` (fraction, 0–1). The cap must be at least the base;
 all durations must be positive and the multiplier at least 1. Programmatic
 consumers can inject the same `discovery` options and a `random` function.
+Dispatcher loop startup also retries safe reads after engine timeouts, network
+failures and transient HTTP failures, retaining its lock and handover evidence.
+Startup uses these configured values with an independent failure counter: its
+first failure waits the base, consecutive failures grow exponentially, and jitter
+is bounded by the cap on every delay. A successful startup read resets the
+counter. Each wait reports the stage and delay; stops interrupt the wait, and
+supervisor renewals keep their own schedule. Authorization/schema refusals and
+uncertain writes are not safe-read retries; once mode keeps its existing exits.
+
 In dispatcher loop mode, GraphQL discovery errors (including partial data) and
 HTTP 4xx responses other than authorization/rate limits use this same doubling
 policy through its cap. Failed reads admit no work. Maintenance and unchanged
