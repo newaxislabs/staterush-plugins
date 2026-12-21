@@ -1,8 +1,8 @@
 # Changelog
 
-## v0.3.65 (2026-12-21)
+## v0.3.66 (2026-12-21)
 
-Fix merged adoption fixture to use isolated machine HOME; Keep virtual machine fixture writes off the host disk when tmpfs is available; Isolate machine CLI test phase and foreground provider sessions; Require complete validated refusal evidence for pair exclusions; Respect persisted auto-update opt-out for launchd retries; Preserve same-tool cron maintenance with automatic updates disabled; Persist bounded retry deadlines for failed station release switches; Require structured HTTP refusal evidence for pair exclusions; Verify staged station adoption using definitive per-pair outcomes
+Hand over owned cron spies during station upgrades; Restore serving MCP installation presence
 
 ## v0.3.30 (2026-10-22)
 

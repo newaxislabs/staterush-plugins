@@ -1161,6 +1161,12 @@ delivery IDs, durable acknowledgements, exact transcript cursors and pending
 input outcomes. Explicit transcript mode choices remain authoritative. Client
 release checks remain startup-only and acquire no periodic enforcement.
 
+With a state directory, upstream endpoint, and upstream token or API key configured,
+the long-running tools `dispatcher`, `run-scripts`, `relay`, `spy`, `watch`,
+`station`, and serving `mcp` emit installation presence at startup and every
+60 seconds until shutdown. Presence stops when serving closes or the process
+exits; finite commands emit no presence.
+
 Upstream refusal diagnostics are local JSON lines on stderr, one per actual
 non-2xx relay or installation-presence exchange, including retries. They contain
 `component`, `event: delivery-failed`, `destination: upstream`, `kind: http-refusal`,
