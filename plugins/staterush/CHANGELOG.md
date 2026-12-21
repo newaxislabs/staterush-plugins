@@ -1,8 +1,8 @@
 # Changelog
 
-## v0.3.66 (2026-12-21)
+## v0.3.67 (2026-12-21)
 
-Hand over owned cron spies during station upgrades; Restore serving MCP installation presence
+Cache presence visit evidence until local receipts change
 
 ## v0.3.30 (2026-10-22)
 
