@@ -1,8 +1,8 @@
 # Changelog
 
-## v0.3.61 (2026-12-21)
+## v0.3.62 (2026-12-21)
 
-Preserve configured supervisor identity using supported launcher settings; Retire only verified stopped predecessor supervisors during machine cutover
+Add keyed delivery identities to direct client presence; Allow supervised evaluation fixtures sixty seconds under gate load; Gate supervised machine evaluations on edge wakes and finite retry deadlines
 
 ## v0.3.30 (2026-10-22)
 
