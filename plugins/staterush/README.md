@@ -1146,3 +1146,30 @@ the supported path and closes the corresponding legacy stream while retaining
 delivery IDs, durable acknowledgements, exact transcript cursors and pending
 input outcomes. Explicit transcript mode choices remain authoritative. Client
 release checks remain startup-only and acquire no periodic enforcement.
+
+Upstream refusal diagnostics are local JSON lines on stderr, one per actual
+non-2xx relay or installation-presence exchange, including retries. They contain
+`component`, `event: delivery-failed`, `destination: upstream`, `kind: http-refusal`,
+HTTP `status`, configured path `route`, OTLP `signal`, `refusalCode` and
+`deliveryKey`. Health polls and retained results do not emit exchange diagnostics.
+Successful exchanges and transport errors keep their existing behavior.
+
+Diagnostic bounds: response parsing examines at most 4096 UTF-8 bytes (larger
+bodies are unknown). The local allowlist recognizes only the exact string
+`invalid-idempotency-key` in a top-level JSON `refused` field; every missing,
+malformed or unrecognized refusal code becomes `unknown`. Output codes are at
+most 64 bytes. This is a local diagnostic vocabulary and parser convention, not
+a claim about a deployed collector's response schema. It does not change
+acceptance, structured refusal evidence, retries or quarantine decisions.
+
+`deliveryKey` describes the outbound Idempotency-Key headers passed to the
+sender: `valueCount` counts all values (including duplicate names and array
+values), while `valueLengths` and `categories` describe at most the first eight.
+Lengths are string lengths; categories are fixed labels: `pb2:v1` for exactly
+that version plus 64 lowercase hex digits, `joined` for a value containing a
+comma, and `opaque` otherwise. An absent header has count zero and empty arrays.
+No raw keys, arbitrary prefixes, response bodies or human refusal reasons are
+copied into these exchange diagnostics. Routes are limited to 256 UTF-8 bytes;
+URLs, queries, fragments, whitespace and oversized paths become `unknown`.
+These bounded fields keep a normal exchange diagnostic below 1024 UTF-8 bytes;
+local sink failures do not affect delivery, and diagnostics generate no telemetry.

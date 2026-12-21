@@ -1,8 +1,8 @@
 # Changelog
 
-## v0.3.62 (2026-12-21)
+## v0.3.63 (2026-12-21)
 
-Add keyed delivery identities to direct client presence; Allow supervised evaluation fixtures sixty seconds under gate load; Gate supervised machine evaluations on edge wakes and finite retry deadlines
+Keep refusal reasons in durable evidence and assert safe exchange diagnostics; Emit safe local diagnostics for every refused upstream exchange
 
 ## v0.3.30 (2026-10-22)
 
