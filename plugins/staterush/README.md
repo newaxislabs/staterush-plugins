@@ -2,7 +2,14 @@
 
 The StateRush client tools: everything a StateRush board operator runs on their
 own machines. One install, one version, one upgrade path. Node >= 20, plain ESM,
-no dependencies, no build step.
+one lazily loaded provider dependency, no build step.
+
+Runtime dependencies are restricted to the official `@anthropic-ai/sdk`, pinned
+to `1.24.0`, for Managed Agents provisioning. This is the explicit exception to
+the no-runtime-dependencies rule: the supported provider needs its official SDK,
+with an auditable version. Only the Managed Agents profile dynamically imports
+it on first use; CLI startup and codex/claude workers do not load it. See
+[Managed Agents](docs/managed-agents.md).
 
 In loop mode, the dispatcher has a no engine call watchdog. Its limit in seconds
 is `max(safety poll seconds + 2 × dispatch interval seconds, 3 × dispatch interval seconds)`.
@@ -941,7 +948,7 @@ intervals — nothing the agent can fake.
 ## Running it
 
 ```sh
-npm install          # zero dependencies; nothing to fetch
+npm install          # installs the pinned provider SDK and build tooling
 npm test             # node --test
 npx staterush-relay  # serves OTLP/HTTP JSON on the configured loopback endpoint
 npx staterush-relay replay --limit 100  # deliberately drain a bounded quarantine slice
@@ -1089,7 +1096,17 @@ the subscriber id and signal, never credentials or notification payload.
 The cron registration path creates each subscription and maintains its local subscription lease;
 `remove` still unsubscribes immediately. The running watcher separately self-renews its engine
 supervisor projection, so supervisor health reports poll-loop liveness. That projection does not
-create, revive, remove, or extend a local subscription. Running cron renewal at
+create, revive, remove, or extend a local subscription. Supervisor renewals in the dispatcher,
+machine service and shared watch/MCP loop use each relationship's returned
+positive `livenessBound` (seconds): one third with uniform ±10% jitter, so a
+600-second bound yields 180–220 seconds. The one-second anti-spin minimum is
+capped at half the bound for short bounds. Each successful response sets the
+next deadline, including when its bound changes. Older successful responses
+that omit the bound use the dispatcher's 60-second compatibility cadence or
+the watch/MCP loop's existing retry interval; invalid supplied bounds, wrong
+identities and refusals remain failures. Claim leases retain their separate
+renewal cadence. Each watch subscription's boards have independent deadlines,
+and a stopped or removed subscription produces no further renewals. Running cron renewal at
 the same time remains an idempotent fallback. Registry files are written with
 owner-only permissions because inbox and webhook tokens are retained there even
 though inspection output redacts them.
@@ -1172,9 +1189,19 @@ release checks remain startup-only and acquire no periodic enforcement.
 
 With a state directory, upstream endpoint, and upstream token or API key configured,
 the long-running tools `dispatcher`, `run-scripts`, `relay`, `spy`, `watch`,
-`station`, and serving `mcp` emit installation presence at startup and every
-60 seconds until shutdown. Presence stops when serving closes or the process
-exits; finite commands emit no presence.
+`station`, and serving `mcp` emit installation presence at startup, on observed
+changes to reported content, and on a 15-minute idle keepalive until shutdown.
+Health assessment continues every 60 seconds, so changes have up to 60 seconds
+of observation latency; observation timestamps alone never trigger delivery.
+Presence stops when serving closes or the process exits; finite commands emit no presence.
+
+`STATERUSH_PRESENCE_KEEPALIVE_MS` sets the keepalive in milliseconds, defaulting
+to 900000 when unset. The selected value must be positive and finite; explicit
+empty, nonnumeric and nonpositive values are refused. Canonical presence wins
+over the alias, including invalid values. Keepalive expiry is independent of
+health assessment ticks and is measured from the last successful 2xx exchange.
+Failed deliveries retry on the 60-second assessment cadence without overlapping
+sends; only success acknowledges reported content and resets the deadline.
 
 Upstream refusal diagnostics are local JSON lines on stderr, one per actual
 non-2xx relay or installation-presence exchange, including retries. They contain
