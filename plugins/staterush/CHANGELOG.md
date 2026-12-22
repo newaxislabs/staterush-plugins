@@ -1,8 +1,8 @@
 # Changelog
 
-## v0.3.70 (2026-12-22)
+## v0.3.71 (2026-12-23)
 
-feat: publish managed outputs before accepting station findings; fix: associate managed MCP results with their tool calls; Align managed session observations with verified engine contract; ops: focused test runs yield to full gates (nice 19, ionice idle); ops: client gates join the host-wide shared full-gate slot (protocol v1); WIP: implement attributed managed session profile pending metering contracts; Persist and reconcile pinned managed station agent versions; Keep snapshot environment canonical after inherited-value scrubbing; fix: tolerate predecessor exit during cron retirement evidence read; Validate optional station staffing selections against approved schema; Pin station launch snapshots in private worker state; fix: bound presence keepalive timers and recheck deadlines; and 5 more changes.
+Record Build validation on merged trunk; Record approved lifecycle Red exception decision; WIP: settle cron shutdown and defer repeated spy diagnostics; Trim whitespace from captured gate failure output; Record ten lifecycle repetitions and unresolved whole-file gate criterion; Preserve seven lifecycle repetitions and gate receipts; Record five full-gate repetitions with all lifecycle cases passing; docs: preserve final loaded failures and gate-budget resume evidence; docs: preserve the first shared-slot gate result and tested revision; Preserve third gate receipt and aggregate lifecycle results; Record first two complete green lifecycle gate repetitions; docs: preserve station-command loaded reproduction evidence; and 4 more changes.
 
 ## v0.3.30 (2026-10-22)
 
