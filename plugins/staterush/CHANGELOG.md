@@ -1,8 +1,8 @@
 # Changelog
 
-## v0.3.72 (2026-12-30)
+## v0.3.73 (2026-12-30)
 
-Adopt coordinator-supplied transcript ingest contract v2.2; Retain acknowledged transcript ledger while engine visit remains open; Pin transcript ingest contract tests to v2.1; Preserve durable drain cleanup independently of provider deletion evidence; Gate managed session deletion on ended visits and durable transcript coverage; docs: pin transcript ingest contract v2.1; fix: retain transcript retry deadlines across visit recovery; feat: ingest durable visit transcripts during worker execution
+client runbooks: keep logs outside the card worktree so Teardown isn't blocked; Synchronize managed session fake time with owned filesystem work; Fix standby fixture protocol dispatch before JSON parsing
 
 ## v0.3.30 (2026-10-22)
 
