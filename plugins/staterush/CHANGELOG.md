@@ -1,8 +1,8 @@
 # Changelog
 
-## v0.3.71 (2026-12-23)
+## v0.3.72 (2026-12-30)
 
-Record Build validation on merged trunk; Record approved lifecycle Red exception decision; WIP: settle cron shutdown and defer repeated spy diagnostics; Trim whitespace from captured gate failure output; Record ten lifecycle repetitions and unresolved whole-file gate criterion; Preserve seven lifecycle repetitions and gate receipts; Record five full-gate repetitions with all lifecycle cases passing; docs: preserve final loaded failures and gate-budget resume evidence; docs: preserve the first shared-slot gate result and tested revision; Preserve third gate receipt and aggregate lifecycle results; Record first two complete green lifecycle gate repetitions; docs: preserve station-command loaded reproduction evidence; and 4 more changes.
+Adopt coordinator-supplied transcript ingest contract v2.2; Retain acknowledged transcript ledger while engine visit remains open; Pin transcript ingest contract tests to v2.1; Preserve durable drain cleanup independently of provider deletion evidence; Gate managed session deletion on ended visits and durable transcript coverage; docs: pin transcript ingest contract v2.1; fix: retain transcript retry deadlines across visit recovery; feat: ingest durable visit transcripts during worker execution
 
 ## v0.3.30 (2026-10-22)
 
